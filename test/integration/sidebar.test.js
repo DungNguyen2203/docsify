@@ -119,6 +119,24 @@ describe('Test sidebar render toc structure', function () {
     expect(level2_A_tag.textContent).toContain('Level2');
   });
 
+  test('Render sidebar preserves abbreviation markup in headings', async () => {
+    await docsifyInit({
+      config: {
+        loadSidebar: false,
+      },
+      markdown: {
+        homepage:
+          '# <abbr title="Application Programming Interface">API</abbr>',
+      },
+      waitForSelector: '.sidebar-nav > ul',
+    });
+
+    const abbreviation = document.querySelector('.sidebar-nav abbr');
+    expect(abbreviation).not.toBeNull();
+    expect(abbreviation.title).toBe('Application Programming Interface');
+    expect(abbreviation.textContent).toBe('API');
+  });
+
   test('Render sidebar should ignore headings in blockquote by default', async () => {
     await docsifyInit({
       config: {

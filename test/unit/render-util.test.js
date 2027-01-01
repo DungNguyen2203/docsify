@@ -17,6 +17,14 @@ describe('core/render/utils', () => {
 
       expect(result).toBe('content');
     });
+
+    test('preserves non-anchor HTML elements in heading titles', () => {
+      const title =
+        '<abbr title="Application Programming Interface">API</abbr>';
+      const result = removeAtag(`${title} and <A href="/guide">guide</A>`);
+
+      expect(result).toBe(`${title} and guide`);
+    });
   });
 
   // getAndRemoveDocsifyIgnoreConfig()
